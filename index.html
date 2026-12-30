@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trễ Hai Phút — Tây Viên Quân Phủ</title>
+  <meta name="description" content="Hồ sơ thế giới nhập vai tâm lý Dân Quốc năm thứ 14 tại Tây Viên Quân Phủ, Đông Lĩnh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0E0F12;
+      --bg-elev: #15181B;
+      --green: #1D2824;
+      --green-soft: #26342F;
+      --border: #2F3C36;
+      --border-brass: rgba(200, 164, 93, 0.34);
+      --brass: #C8A45D;
+      --brass-bright: #E2C584;
+      --crimson: #9E2A2B;
+      --crimson-bright: #D05D5E;
+      --text: #EDE7DC;
+      --text-muted: #B8B0A2;
+      --text-dim: #9C9486;
+      --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(38, 52, 47, 0.42) 0%, rgba(14, 15, 18, 0) 48%),
+        radial-gradient(circle at 86% 12%, rgba(158, 42, 43, 0.14) 0%, rgba(14, 15, 18, 0) 40%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brass-bright);
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brass-bright);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--brass);
+      color: #0E0F12;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* Top Header & Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 15, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .wax-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 32% 30%, #B83A3B 0%, var(--crimson) 62%, #6E1C1D 100%);
+      border: 1px solid rgba(200, 164, 93, 0.48);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      color: #F4EAD8;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--brass-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(38, 52, 47, 0.55);
+    }
+
+    .nav-btn[aria-selected="true"] {
+      color: var(--brass-bright);
+      background: var(--green);
+      border-color: var(--border-brass);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(29, 40, 36, 0.92) 0%, rgba(17, 20, 23, 0.96) 58%, rgba(36, 17, 18, 0.6) 100%);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 14px;
+      color: #F6F1E7;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      max-width: 62ch;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--green);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .btn:hover {
+      background: var(--green-soft);
+      border-color: var(--brass);
+    }
+
+    .btn-primary {
+      background: var(--brass);
+      border-color: var(--brass-bright);
+      color: #0E0F12;
+    }
+
+    .btn-primary:hover {
+      background: var(--brass-bright);
+      border-color: #F1DAA2;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      border-color: rgba(226, 197, 132, 0.35);
+      color: #F8F3EA;
+    }
+
+    .btn-crimson:hover {
+      background: #B43334;
+      border-color: var(--brass-bright);
+    }
+
+    .clock-card {
+      background: rgba(14, 15, 18, 0.78);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .clock-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .clock-time {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--brass-bright);
+      line-height: 1.1;
+      margin: 4px 0 8px;
+    }
+
+    .clock-curfew {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #F6DDD9;
+      background: rgba(158, 42, 43, 0.42);
+      border: 1px solid rgba(208, 93, 94, 0.55);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+
+    .clock-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Sections & Cards */
+    .section-head {
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .section-head span {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .card-featured {
+      background: linear-gradient(160deg, var(--green) 0%, #15191A 100%);
+      border-color: var(--border-brass);
+    }
+
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin: 0 0 6px;
+      color: #F4EFE5;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .card p + p {
+      margin-top: 10px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-brass);
+      background: rgba(29, 40, 36, 0.72);
+      color: var(--brass-bright);
+      white-space: nowrap;
+    }
+
+    .tag-crimson {
+      border-color: rgba(208, 93, 94, 0.52);
+      background: rgba(158, 42, 43, 0.28);
+      color: #F1CECE;
+    }
+
+    .quote-block {
+      margin: 18px 0 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--brass);
+      background: rgba(29, 40, 36, 0.45);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: #E7DFD1;
+      font-style: italic;
+      font-size: 0.96rem;
+    }
+
+    /* Profile Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: #0D0F11;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.93rem;
+      min-height: 44px;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field input:hover,
+    .field textarea:hover {
+      border-color: #4A5A53;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--brass-bright);
+      background: #101315;
+    }
+
+    .field-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .code-box {
+      background: #0A0B0D;
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.58;
+      color: #E7E0D3;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 460px;
+      overflow: auto;
+      margin: 0;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elev);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--green);
+      color: var(--brass-bright);
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: rgba(38, 52, 47, 0.72);
+      border: 1px solid rgba(200, 164, 93, 0.22);
+      color: var(--brass-bright);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: var(--green);
+      border: 1px solid var(--brass);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding-top: 20px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .svg-icon {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .opening-box {
+      white-space: pre-wrap;
+      line-height: 1.72;
+      color: #E7DFD2;
+      font-size: 0.95rem;
+    }
+
+    .opening-box .scene-meta {
+      display: block;
+      font-style: italic;
+      color: var(--brass-bright);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .builder-layout,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 26px 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2,
+      .field-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .nav-tabs {
+        width: 100%;
+      }
+
+      .nav-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.84rem;
+        padding: 8px 10px;
+      }
+
+      .container {
+        padding: 20px 14px 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="wax-mark" aria-hidden="true">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <polyline points="12 7.5 12 12 15.2 13.8"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Trễ Hai Phút</div>
+          <div class="brand-sub">Tây Viên Quân Phủ · Dân Quốc 14</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+        <button class="nav-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          Tổng Quan
+        </button>
+        <button class="nav-btn" role="tab" id="tab-cast" aria-controls="panel-cast" aria-selected="false" data-tab="cast">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Nhân Vật
+        </button>
+        <button class="nav-btn" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="false" data-tab="profile">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          Hồ Sơ XML
+        </button>
+        <button class="nav-btn" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Hướng Dẫn
+        </button>
+        <button class="nav-btn" role="tab" id="tab-transfer" aria-controls="panel-transfer" aria-selected="false" data-tab="transfer">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Chuyển Sinh
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Đông Lĩnh · Mùa Thu Năm Dân Quốc Thứ 14
+          </div>
+          <h1>Quyền uy ngoài cổng sắt không bước qua được bậc thềm này.</h1>
+          <p>Dưới ánh đèn khí ga vàng đục, cả Đông Lĩnh đều nín thở trước đoàn xe đen của Thiếu tướng Hoắc Đình Uyên. Chỉ vài người sống trong Tây Viên Quân Phủ mới biết: chiếc xe đó đã tắt máy đứng im ngoài cổng từ nửa tiếng trước — chỉ chờ đồng hồ điểm trễ đúng hai phút.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-goto="profile">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Lập Hồ Sơ XML &amp; Bắt Đầu
+            </button>
+            <button type="button" class="btn" data-goto="cast">
+              Xem Dàn Nhân Vật
+            </button>
+          </div>
+        </div>
+
+        <aside class="clock-card" aria-label="Mốc giới nghiêm Tây Viên">
+          <div class="clock-label">Đồng Hồ Sảnh Chính</div>
+          <div class="clock-time">21:02</div>
+          <div class="clock-curfew">Giờ giới nghiêm: 21:00</div>
+          <p class="clock-note">Xe dừng ngoài cổng từ 20:30.<br>Vào cửa trễ đúng hai phút.</p>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <h2>Không Khí &amp; Thiết Lập</h2>
+        <span>Tâm lý đen tối · Phi tình dục · 18+</span>
+      </div>
+      <div class="grid-3">
+        <article class="card card-featured">
+          <div class="tag-row">
+            <span class="tag">Dân Quốc 14</span>
+            <span class="tag tag-crimson">Ám Ảnh Nặng</span>
+          </div>
+          <h3>Hai Trật Tự Đối Lập</h3>
+          <p>Ngoài đại lộ là vị Thiếu tướng sắt máu khiến cả quân khu cúi đầu. Sau cánh cửa gỗ gụ của Tây Viên là người đàn ông kiệt quệ vì mất ngủ, sẵn sàng giao nộp chiếc đồng hồ quả quýt và tuân theo Sổ Kỷ Luật.</p>
+        </article>
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag">Tường Lửa Thông Tin</span>
+          </div>
+          <h3>Gia Nhân Không Biết Hết</h3>
+          <p>Mọi lời thì thầm hậu viện đều có độ trễ. Không một ai tự đọc được suy nghĩ của bạn hay nghe lọt toàn bộ cuộc đối thoại sau cánh cửa Thư Phòng Cánh Đông.</p>
+        </article>
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag">Văn Bản Thuần Sạch</span>
+          </div>
+          <h3>Nhịp Truyện Chậm &amp; Sắc</h3>
+          <p>Không xúc xắc, không nút chọn A/B cứng nhắc, không giao diện rườm rà trong phòng trò chuyện. Mọi thông báo và nhật ký đều gọn sạch bằng văn bản thuần.</p>
+        </article>
+      </div>
+
+      <div class="section-head">
+        <h2>Năm Không Gian Cốt Lõi</h2>
+        <span>Tây Viên Quân Phủ · Đồi Phía Tây</span>
+      </div>
+      <div class="grid-2" id="locations-grid"></div>
+
+      <div class="section-head">
+        <h2>Cảnh Mở Màn Mặc Định — 21:02</h2>
+        <span>Đêm mưa sương cuối thu</span>
+      </div>
+      <article class="card">
+        <div class="opening-box" id="opening-preview"></div>
+      </article>
+    </section>
+
+    <!-- TAB 2: CAST -->
+    <section id="panel-cast" class="tab-panel" role="tabpanel" aria-labelledby="tab-cast">
+      <div class="section-head">
+        <h2>Nhân Vật Chính &amp; Bốn Người Quanh Tây Viên</h2>
+        <span>Độ tuổi người chơi luôn để mở (18+)</span>
+      </div>
+      <div id="cast-grid"></div>
+      <blockquote class="quote-block">
+        “Ngài ấy đợi ngoài cổng nửa tiếng chỉ để bước vào muộn hai phút. Cậu không hiểu được đâu — bị tiểu thư phạt mới là phần thưởng.” — Quản gia Chu Đức Hạnh
+      </blockquote>
+    </section>
+
+    <!-- TAB 3: PROFILE XML BUILDER -->
+    <section id="panel-profile" class="tab-panel" role="tabpanel" aria-labelledby="tab-profile">
+      <div class="section-head">
+        <h2>Trình Tạo Hồ Sơ Tiểu Thư Tây Viên (XML)</h2>
+        <span>Tự động lưu nháp trên trình duyệt</span>
+      </div>
+      <div class="builder-layout">
+        <form class="card" id="profile-form" novalidate>
+          <div class="field-pair">
+            <div class="field">
+              <label for="f-name">Tên nhân vật</label>
+              <input id="f-name" type="text" placeholder="Ví dụ: Hoắc Thanh Lan">
+            </div>
+            <div class="field">
+              <label for="f-age">Độ tuổi (tùy chọn — để trống là để mở 18+)</label>
+              <input id="f-age" type="text" placeholder="Để trống = để mở (18+)">
+            </div>
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="f-pronoun-hoac">Cách xưng hô với Hoắc Đình Uyên</label>
+              <input id="f-pronoun-hoac" type="text" placeholder="vd: con - cha / tôi - ông">
+            </div>
+            <div class="field">
+              <label for="f-pronoun-staff">Cách xưng hô với gia nhân &amp; phó quan</label>
+              <input id="f-pronoun-staff" type="text" placeholder="vd: tôi / tiểu thư">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-appearance">Ngoại hình &amp; phong cách</label>
+            <textarea id="f-appearance" placeholder="Trang phục sườn xám, áo choàng dạ, nét mặt điềm tĩnh hay lạnh lùng..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-role">Vị thế &amp; tính cách trong Tây Viên</label>
+            <textarea id="f-role" placeholder="Kín tiếng, khó đoán, quen nắm luật nhà hay lạnh nhạt với mọi khách khứa từ quân khu..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-dynamic">Cách giữ nhịp quyền lực &amp; kỷ luật trong phủ</label>
+            <textarea id="f-dynamic" placeholder="Nghiêm khắc từng phút, dùng sự im lặng áp chế, ghi chép kỹ Sổ Kỷ Luật..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-secret">Bí mật riêng (chỉ bạn biết)</label>
+            <textarea id="f-secret" placeholder="Điều mà Hoắc Đình Uyên và 4 người xung quanh hoàn toàn không biết..."></textarea>
+            <span class="field-hint">Mục này luôn được đánh dấu giữ kín để nhân vật trong truyện không tự đoán ra.</span>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn" id="btn-reset">Xóa nháp</button>
+          </div>
+        </form>
+
+        <div class="card card-featured">
+          <div class="tag-row">
+            <span class="tag">Khối XML Chuẩn</span>
+            <span class="tag tag-crimson">Tuổi Để Mở 18+</span>
+          </div>
+          <h3>Xem Trước Hồ Sơ Xuất</h3>
+          <pre class="code-box" id="xml-preview" aria-label="Bản xem trước XML hồ sơ"></pre>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btn-copy-start">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Sao chép XML + Bắt đầu
+            </button>
+            <button type="button" class="btn" id="btn-copy-xml">
+              Chỉ sao chép XML
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GUIDE & COMMANDS -->
+    <section id="panel-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-guide">
+      <div class="section-head">
+        <h2>Hướng Dẫn &amp; Bảng Lệnh</h2>
+        <span>Giữ trọn bầu không khí Tây Viên</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <article class="card">
+          <h3>Ba Cách Giữ Đúng Sắc Thái</h3>
+          <p>1. Tận dụng ba đạo cụ tâm lý sẵn có: <strong>đồng hồ quả quýt nứt kính</strong>, <strong>Sổ Kỷ Luật Da Đen</strong> và <strong>lọ thủy tinh nâu chứa cồn thuốc phiện / moóc-phin</strong> trong ngăn khóa.</p>
+          <p>2. Đừng đẩy câu chuyện quá vội. Khoảnh khắc đắt giá nhất là sự chuyển đổi gắt giữa Thiếu tướng sắt máu ngoài sảnh và kẻ im lặng kiệt sức sau cửa gỗ gụ.</p>
+          <p>3. Nếu muốn phía đối phương tự hành động tiếp, chỉ cần nhắn ngắn <code>tiếp</code> hoặc <code>...</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Bốn Mức Không Khí Tâm Lý</h3>
+          <p><code>/tone nặng-đô</code> — Mặc định. Ngột ngạt, quyền lực đảo ngược sắc lạnh, ám ảnh mất ngủ &amp; kỷ luật sâu.</p>
+          <p><code>/tone u-ám</code> — Giảm đối chất trực diện, tăng ẩn ý và sự dò xét của người trong phủ.</p>
+          <p><code>/tone tối-giản</code> — Lạnh gọn kiểu hồ sơ mật Dân Quốc.</p>
+          <p><code>/tone nghỉ-hơi</code> — Dừng ngay căng thẳng, quay về nhịp sinh hoạt thường ngày.</p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lệnh</th>
+              <th>Công dụng</th>
+              <th>Ví dụ</th>
+            </tr>
+          </thead>
+          <tbody id="commands-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: TRANSFER -->
+    <section id="panel-transfer" class="tab-panel" role="tabpanel" aria-labelledby="tab-transfer">
+      <div class="section-head">
+        <h2>Chuyển Sang Phòng Trò Chuyện Mới</h2>
+        <span>Không mất Sổ Kỷ Luật hay mạch truyện</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag">Bước 1</span>
+            <span class="tag">Dán cuối phòng cũ</span>
+          </div>
+          <h3>Xuất Hồ Sơ Chuyển Sinh (9 mục)</h3>
+          <pre class="code-box" id="transfer-part-1"></pre>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-copy-id="transfer-part-1">Sao chép Phần 1</button>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <div class="tag-row">
+            <span class="tag">Bước 2</span>
+            <span class="tag tag-crimson">Dán đầu phòng mới</span>
+          </div>
+          <h3>Nạp Lại Hồ Sơ &amp; Chơi Tiếp</h3>
+          <pre class="code-box" id="transfer-part-2"></pre>
+          <div class="action-bar">
+            <button type="button" class="btn btn-crimson" data-copy-id="transfer-part-2">Sao chép Phần 2</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Trễ Hai Phút — Tây Viên Quân Phủ · Đông Lĩnh, Dân Quốc Năm Thứ 14</span>
+      <span>Trải nghiệm nhập vai tâm lý 18+ · Phi tình dục · Tuổi người chơi để mở</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'tay-vien-quan-phu-profile-v1';
+
+      var DATA = {
+        locations: [
+          {
+            name: 'Cổng Sắt Tây Viên & Sân Sỏi',
+            note: 'Hàng ngô đồng cổ thụ dưới ánh đèn khí ga vàng đục — nơi chiếc xe hơi đen hay tắt máy đứng im từ nửa tiếng trước khi đồng hồ điểm 21:00.'
+          },
+          {
+            name: 'Đại Sảnh & Cầu Thang Đá Hoa Cương',
+            note: 'Trần cao ốp gỗ tối màu, mặt đồng hồ tường nặng nề và tiếng ủng da ẩm lạnh vọng lên mỗi bước đi.'
+          },
+          {
+            name: 'Thư Phòng Cánh Đông',
+            note: 'Cửa gỗ gụ dày cách âm kín tiếng — nơi đặt Sổ Kỷ Luật Da Đen, bàn làm việc lớn và ngăn khóa giấu lọ thủy tinh nâu chứa cồn thuốc phiện / moóc-phin.'
+          },
+          {
+            name: 'Hành Lang Hậu Viện & Nhà Bếp',
+            note: 'Hơi ấm bếp than và những lời thì thầm thận trọng mỗi sáng hôm sau, chỉ đủ để người ngoài phỏng đoán chứ không bao giờ biết rõ sự thật.'
+          },
+          {
+            name: 'Phòng Khách Tây Phương & Phòng Quân Công',
+            note: 'Huân chương, bản đồ Đông Lĩnh và bàn trà kiểu Âu — nơi tiếp đón những cuộc viếng thăm đầy ẩn ý từ Đoàn Quốc Khải.'
+          }
+        ],
+        lead: {
+          name: 'Hoắc Đình Uyên',
+          role: 'Thiếu Tướng Tư Lệnh Phòng Vệ Đông Lĩnh · Cha ruột · 48 tuổi',
+          tags: ['Cha ruột', 'Quân phục dạ xanh', 'Bị phạt là phần thưởng', 'Đồng hồ nứt kính'],
+          desc: 'Bên ngoài cổng sắt là vị Thiếu tướng sắt máu nổi tiếng với những cuộc thẩm vấn khiến cả Đông Lĩnh rùng mình. Nhưng sau cánh cổng Tây Viên, ông lại cố tình dừng xe ngoài mưa suốt nửa tiếng chỉ để bước vào trễ đúng hai phút — coi việc bị tiểu thư phạt, ra lệnh và nắm giữ Sổ Kỷ Luật là phần thưởng duy nhất xoa dịu cơn mất ngủ kinh niên.'
+        },
+        npcs: [
+          {
+            name: 'Chu Đức Hạnh',
+            role: 'Quản gia già · 62 tuổi',
+            tag: 'Mặt lạnh quen cảnh',
+            desc: 'Phục vụ Hoắc gia hai đời từ thời phu nhân Thẩm Tố Cầm còn sống. Áo trường sam xám tro, chùm chìa khóa đồng luôn im tiếng trong tay — đã quá quen với mọi bất thường trong phủ nên chỉ lạnh nhạt gạt đi mọi câu hỏi của người dưới.'
+          },
+          {
+            name: 'Tô Kính Văn',
+            role: 'Phó quan / Cận vệ · 27 tuổi',
+            tag: 'Trung thành & bối rối',
+            desc: 'Mang ơn cứu mạng của Thiếu tướng tại chiến dịch sông Bắc. Càng tôn kính oai phong sắt máu của chủ tướng, anh ta càng sốc nặng mỗi lần thấy xe đứng ngoài cổng nửa tiếng hay nghe tiếng động lạ trên thư phòng — điểm yếu dễ bị Đoàn Quốc Khải dò hỏi.'
+          },
+          {
+            name: 'Bà Bùi',
+            role: 'Quản bếp & Nội viện · 52 tuổi',
+            tag: 'Đầu mối hậu viện',
+            desc: 'Lo cơm nước, ấm thuốc sắc và khóa bếp đúng 21:30. Hay khựng tay giữa hành lang hậu viện và trao đổi vài câu thì thầm bất an với Tô Kính Văn khi thấy lọ thuốc vơi nhanh hoặc nghe tiếng động từ gác trên.'
+          },
+          {
+            name: 'Đoàn Quốc Khải',
+            role: 'Đốc quân phó khu · 44 tuổi',
+            tag: 'Đối trọng chính trường',
+            desc: 'Cựu đồng liêu từng bị gạt khỏi tuyến cảng Đông Lĩnh sáu năm trước, nay nắm hồ sơ kiểm toán quân nhu. Kính gọng vàng, gậy đầu bạc, luôn mượn cớ thăm hỏi để dò xem vì sao Hoắc Đình Uyên không dám về trễ mỗi tối.'
+          }
+        ],
+        commands: [
+          { cmd: '/tone [mức]', desc: 'Đổi độ nặng không khí tâm lý (nặng-đô, u-ám, tối-giản, nghỉ-hơi).', ex: '/tone u-ám' },
+          { cmd: '/mood [sắc thái]', desc: 'Điều chỉnh nét chủ đạo của Hoắc Đình Uyên (thiết-quân, ám-ảnh, kiệt-sức, phục-tùng, che-chở).', ex: '/mood kiệt-sức' },
+          { cmd: '/length [1|2|3]', desc: 'Chọn độ dài lượt kể (1 gọn · 2 vừa mặc định · 3 sâu).', ex: '/length 3' },
+          { cmd: '/tua [giờ / nơi]', desc: 'Chuyển sang mốc giờ hoặc không gian khác trong Đông Lĩnh.', ex: '/tua 07:30 sáng tại Phòng Khách Tây Phương' },
+          { cmd: '/recap', desc: 'Xem bảng tóm tắt tình hình hiện tại trong phủ.', ex: '/recap' },
+          { cmd: '/docket', desc: 'Xem lại Sổ Kỷ Luật Da Đen và các lỗi đã ghi nhận.', ex: '/docket' },
+          { cmd: '/noi', desc: 'Nối tiếp nguyên văn nếu lượt trước bị ngắt giữa chừng.', ex: '/noi' },
+          { cmd: '(OOC: ghi chú)', desc: 'Trao đổi riêng ngoài câu chuyện mà nhân vật không biết.', ex: '(OOC: cho nhịp chậm lại một chút)' }
+        ],
+        openingMeta: 'Ngày 14 tháng 10 · Năm Dân Quốc 14 · 21:02 — Đại Sảnh Tây Viên Quân Phủ (Mưa sương cuối thu, đèn khí ga vàng đục, mùi tuyết tùng ướt và vị thuốc đắng)',
+        openingText: [
+          'Từ đúng 20:30, chiếc xe hơi đen biển số quân khu đã tắt máy nằm im dưới tán ngô đồng ngoài cổng sắt. Mưa lạnh phủ kín mặt kính xe suốt nửa giờ đồng hồ. Không có tiếng còi, không có hiệu lệnh mở cổng. Ngồi cạnh ghế lái, Phó quan Tô Kính Văn nhìn kim giây trên mặt đồng hồ tay quay hết ba mươi vòng trong nỗi căng thẳng khó tả, nhưng không dám lên tiếng hỏi dù chỉ một chữ.',
+          'Chiếc đồng hồ quả lắc trên tường đại sảnh vừa gõ qua vạch 21:00 được đúng hai phút. Cánh cổng sắt ngoài sân sỏi mới kẽo kẹt mở ra.',
+          'Tiếng ủng da nặng nề và ẩm nước vang từng nhịp khô khốc trên nền đá hoa cương. Hoắc Đình Uyên bước vào sảnh, hai vai áo dạ xanh đậm sẫm màu mưa, hai bên thái dương điểm bạc còn dính những hạt nước lạnh. Mùi tuyết tùng khô, mùi thuốc súng cũ từ chuyến thị sát bến cảng và thoáng mùi khét đắng ngọt ngào của cồn thuốc phiện vương nơi cổ tay áo theo từng bước ông tiến vào dưới chùm đèn vàng.',
+          'Bên cạnh chiếc tủ gỗ gụ đầu sảnh — nơi đặt ngay ngắn lọ thủy tinh nâu chưa mở nắp — quản gia Chu Đức Hạnh đứng thẳng lưng, hạ giọng vừa đủ để chỉ riêng Tô Kính Văn nghe thấy: “Ngài ấy đợi ngoài cổng nửa tiếng chỉ để bước vào muộn hai phút. Cậu không hiểu được đâu — bị tiểu thư phạt mới là phần thưởng.”',
+          'Hoắc Đình Uyên dừng bước ngay chân cầu thang đá, tự tháo đôi găng da ẩm lạnh xếp thẳng mép lên mặt bàn sảnh rồi đặt chiếc đồng hồ quả quýt vàng đồng bị nứt nhẹ mặt kính ngay bên cạnh. Ánh mắt mang quầng thâm sẫm ngước lên:',
+          '“Ta về muộn hai phút.”'
+        ].join('\n\n'),
+        transfer1: `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG TRÒ CHUYỆN MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- Chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng (0% thẻ giao diện hay mã đánh dấu).
+- Không tóm tắt qua loa, không tự gán tuổi nếu tôi chưa từng khai báo, không bịa chi tiết chưa xảy ra. Chỗ nào không chắc ghi: [Chưa rõ - cần người chơi bổ sung].
+
+Xuất đủ 9 mục:
+I. HỒ SƠ NHÂN VẬT CỦA TÔI (Tên, vai trò, xưng hô, tuổi để mở 18+, ngoại hình, bí mật riêng)
+II. TRẠNG THÁI HOẮC ĐÌNH UYÊN (Chặng 1–5, sắc thái, quân phục, đồng hồ quả quýt, cơn nghiện thuốc phiện/moóc-phin)
+III. SỔ KỶ LUẬT DA ĐEN (Giờ giới nghiêm & các điều khoản/lỗi đã ghi nhận)
+IV. TRẠNG THÁI 4 NHÂN VẬT PHỤ (Chu Đức Hạnh, Tô Kính Văn, Bà Bùi, Đoàn Quốc Khải)
+V. BIÊN NIÊN SỬ CÁC BIẾN CỐ ĐÃ QUA
+VI. TƯỜNG LỬA NHẬN THỨC (Ai biết chắc gì — ai hiểu lầm gì — điều tuyệt đối chưa lộ)
+VII. KHÔNG GIAN & VẬT CHỨNG QUAN TRỌNG TRONG PHỦ
+VIII. THIẾT LẬP & PHONG CÁCH ĐANG DÙNG (/tone, /mood, /length)
+IX. KHUNG HÌNH ĐÓNG BĂNG (Mốc giờ, vị trí, trạng thái cửa, trích nguyên văn 2–4 câu cuối)`,
+        transfer2: `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CÂU CHUYỆN TỪ PHÒNG CŨ)
+
+Hãy thực hiện đúng 5 yêu cầu sau:
+1. Ghi nhận toàn bộ 9 mục dưới đây là sự thật cố định; khôi phục đúng Chặng 1–5, Sổ Kỷ Luật, đồng hồ quả quýt, trạng thái cơn nghiện thuốc và không tự gán con số tuổi cho tôi nếu hồ sơ để mở (18+).
+2. Giữ chặt Tường lửa nhận thức: không để gia nhân hay Đoàn Quốc Khải biết chuyện sau cánh cửa kín Thư Phòng Cánh Đông hay bí mật riêng của tôi.
+3. Giữ nguyên hai bộ mặt đối lập của Hoắc Đình Uyên và tinh thần thuần tâm lý phi tình dục.
+4. Giữ định dạng văn bản Markdown thuần sạch: thông báo dùng >, /recap và /docket dùng bảng, cuối mỗi lượt có [NHẬT KÝ TÂY VIÊN] trong khối ~~~text. Không nhại, không viết hộ tôi, không hỏi chọn A/B.
+5. Nối mạch gọn 2–3 câu ngay tại Khung Hình Đóng Băng (Mục IX) rồi tiếp tục tự nhiên.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán bản 9 mục từ phòng cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`
+      };
+
+      function escapeXml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function renderStaticContent() {
+        var locGrid = document.getElementById('locations-grid');
+        DATA.locations.forEach(function (loc) {
+          var el = document.createElement('article');
+          el.className = 'card';
+          var h = document.createElement('h3');
+          h.textContent = loc.name;
+          var p = document.createElement('p');
+          p.textContent = loc.note;
+          el.appendChild(h);
+          el.appendChild(p);
+          locGrid.appendChild(el);
+        });
+
+        var castGrid = document.getElementById('cast-grid');
+        var leadCard = document.createElement('article');
+        leadCard.className = 'card card-featured';
+        leadCard.style.marginBottom = '16px';
+        var leadTags = document.createElement('div');
+        leadTags.className = 'tag-row';
+        DATA.lead.tags.forEach(function (t, i) {
+          var s = document.createElement('span');
+          s.className = i === 2 ? 'tag tag-crimson' : 'tag';
+          s.textContent = t;
+          leadTags.appendChild(s);
+        });
+        var lh = document.createElement('h3');
+        lh.textContent = DATA.lead.name;
+        var lsub = document.createElement('p');
+        lsub.style.color = '#E2C584';
+        lsub.style.fontWeight = '600';
+        lsub.style.marginBottom = '8px';
+        lsub.textContent = DATA.lead.role;
+        var lp = document.createElement('p');
+        lp.textContent = DATA.lead.desc;
+        leadCard.appendChild(leadTags);
+        leadCard.appendChild(lh);
+        leadCard.appendChild(lsub);
+        leadCard.appendChild(lp);
+        castGrid.appendChild(leadCard);
+
+        var npcWrap = document.createElement('div');
+        npcWrap.className = 'grid-2';
+        DATA.npcs.forEach(function (npc) {
+          var c = document.createElement('article');
+          c.className = 'card';
+          var tr = document.createElement('div');
+          tr.className = 'tag-row';
+          var st = document.createElement('span');
+          st.className = 'tag';
+          st.textContent = npc.tag;
+          tr.appendChild(st);
+          var nh = document.createElement('h3');
+          nh.textContent = npc.name;
+          var ns = document.createElement('p');
+          ns.style.color = '#E2C584';
+          ns.style.fontSize = '0.86rem';
+          ns.style.marginBottom = '6px';
+          ns.textContent = npc.role;
+          var np = document.createElement('p');
+          np.textContent = npc.desc;
+          c.appendChild(tr);
+          c.appendChild(nh);
+          c.appendChild(ns);
+          c.appendChild(np);
+          npcWrap.appendChild(c);
+        });
+        castGrid.appendChild(npcWrap);
+
+        var cmdBody = document.getElementById('commands-body');
+        DATA.commands.forEach(function (item) {
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td');
+          var c1 = document.createElement('code');
+          c1.textContent = item.cmd;
+          td1.appendChild(c1);
+          var td2 = document.createElement('td');
+          td2.textContent = item.desc;
+          var td3 = document.createElement('td');
+          var c3 = document.createElement('code');
+          c3.textContent = item.ex;
+          td3.appendChild(c3);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          cmdBody.appendChild(tr);
+        });
+
+        var opening = document.getElementById('opening-preview');
+        var meta = document.createElement('span');
+        meta.className = 'scene-meta';
+        meta.textContent = DATA.openingMeta;
+        opening.appendChild(meta);
+        opening.appendChild(document.createTextNode(DATA.openingText));
+
+        document.getElementById('transfer-part-1').textContent = DATA.transfer1;
+        document.getElementById('transfer-part-2').textContent = DATA.transfer2;
+      }
+
+      /* Tabs */
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.nav-btn'));
+      var tabPanels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+
+      function activateTab(key) {
+        tabButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === key;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + key);
+        });
+        try {
+          history.replaceState(null, '', '#' + key);
+        } catch (e) {}
+      }
+
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+        btn.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabButtons.length;
+          if (e.key === 'ArrowLeft') next = (idx - 1 + tabButtons.length) % tabButtons.length;
+          if (next !== null) {
+            e.preventDefault();
+            tabButtons[next].focus();
+            activateTab(tabButtons[next].getAttribute('data-tab'));
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-goto'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* Toast & Clipboard */
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Không thể sao chép tự động — hãy bôi đen và copy thủ công.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* XML Profile Builder */
+      var fields = {
+        name: document.getElementById('f-name'),
+        age: document.getElementById('f-age'),
+        pronounHoac: document.getElementById('f-pronoun-hoac'),
+        pronounStaff: document.getElementById('f-pronoun-staff'),
+        appearance: document.getElementById('f-appearance'),
+        role: document.getElementById('f-role'),
+        dynamic: document.getElementById('f-dynamic'),
+        secret: document.getElementById('f-secret')
+      };
+
+      var xmlPreview = document.getElementById('xml-preview');
+
+      function readForm() {
+        return {
+          name: fields.name.value.trim(),
+          age: fields.age.value.trim(),
+          pronounHoac: fields.pronounHoac.value.trim(),
+          pronounStaff: fields.pronounStaff.value.trim(),
+          appearance: fields.appearance.value.trim(),
+          role: fields.role.value.trim(),
+          dynamic: fields.dynamic.value.trim(),
+          secret: fields.secret.value.trim()
+        };
+      }
+
+      function buildXml(data) {
+        var name = escapeXml(data.name || '[Chưa đặt tên]');
+        var age = escapeXml(data.age || 'để mở (18+)');
+        var pHoac = escapeXml(data.pronounHoac || 'con - cha');
+        var pStaff = escapeXml(data.pronounStaff || 'tôi / tiểu thư');
+        var look = escapeXml(data.appearance || '[Chưa mô tả — sẽ bổ sung trong cảnh]');
+        var role = escapeXml(data.role || '[Tiểu thư Tây Viên — điềm tĩnh, giữ khoảng cách]');
+        var dyn = escapeXml(data.dynamic || '[Giữ nghiêm giờ giới nghiêm 21:00 và Sổ Kỷ Luật Da Đen]');
+        var sec = escapeXml(data.secret || '[Chưa khai báo]');
+
+        return [
+          '<user_profile>',
+          '  <name>' + name + '</name>',
+          '  <gender>Nữ (Tiểu thư Tây Viên)</gender>',
+          '  <age>' + age + '</age>',
+          '  <pronouns>',
+          '    <with_hoac>' + pHoac + '</with_hoac>',
+          '    <with_staff>' + pStaff + '</with_staff>',
+          '  </pronouns>',
+          '  <appearance>' + look + '</appearance>',
+          '  <role_in_manor>' + role + '</role_in_manor>',
+          '  <dynamic_preference>' + dyn + '</dynamic_preference>',
+          '  <secrets ooc_only="true">' + sec + '</secrets>',
+          '</user_profile>'
+        ].join('\n');
+      }
+
+      function updateXml() {
+        var data = readForm();
+        xmlPreview.textContent = buildXml(data);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function restoreDraft() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          Object.keys(fields).forEach(function (k) {
+            if (typeof saved[k] === 'string') fields[k].value = saved[k];
+          });
+        } catch (e) {}
+      }
+
+      Object.keys(fields).forEach(function (k) {
+        fields[k].addEventListener('input', updateXml);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        Object.keys(fields).forEach(function (k) {
+          fields[k].value = '';
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        updateXml();
+        showToast('Đã xóa bản nháp hồ sơ.');
+      });
+
+      document.getElementById('btn-copy-xml').addEventListener('click', function () {
+        copyText(xmlPreview.textContent, 'Đã sao chép khối XML hồ sơ.');
+      });
+
+      document.getElementById('btn-copy-start').addEventListener('click', function () {
+        var payload = xmlPreview.textContent + '\n\nBắt đầu tại cảnh mở màn mặc định (21:02 — Đại Sảnh Tây Viên Quân Phủ).';
+        copyText(payload, 'Đã sao chép XML + lệnh Bắt đầu!');
+      });
+
+      document.querySelectorAll('[data-copy-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-copy-id'));
+          if (target) copyText(target.textContent, 'Đã sao chép nội dung Chuyển Sinh.');
+        });
+      });
+
+      /* Init */
+      renderStaticContent();
+      restoreDraft();
+      updateXml();
+
+      var initialHash = (location.hash || '').replace('#', '');
+      var validTabs = ['overview', 'cast', 'profile', 'guide', 'transfer'];
+      if (validTabs.indexOf(initialHash) !== -1) {
+        activateTab(initialHash);
+      }
+    })();
+  </script>
+</body>
+</html>
